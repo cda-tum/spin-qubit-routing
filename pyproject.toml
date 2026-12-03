@@ -5,7 +5,9 @@ requires = [ "uv-build>=0.13,<0.14" ]
 
 [project]
 name = "mqt-sqr"
-version = "0.1.0"
+version = "0.1.0.dev0"
+import-names = [ "mqt.sqr" ]
+import-namespaces = [ "mqt" ]
 description = "MQT SQR - An MQT tool for spin qubit routing"
 readme = "README.md"
 keywords = [ "MQT", "quantum computing" ]
@@ -64,14 +66,13 @@ Discussions = "https://github.com/munich-quantum-toolkit/sqr/discussions"
 [dependency-groups]
 dev = [
   { include-group = "test" },
-  "nox>=2025.11.12",
-  "prek>=0.2.27",
+  "mqt-nox~=1.0.2",
+  "prek>=0.6",
 ]
 test = [
   "pytest>=9.0.1",
   "pytest-console-scripts>=1.4.1",
   "pytest-cov>=7.1",
-  "pytest-sugar>=1.1.1",
   "pytest-xdist>=3.8",
 ]
 docs = [
@@ -209,11 +210,6 @@ strict = true
 testpaths = [ "tests" ]
 
 
-[tool.coverage]
-precision = 1
-show_missing = true
-skip_empty = true
-
 [tool.coverage.run]
 source = [ "mqt.sqr" ]
 parallel = true
@@ -223,9 +219,12 @@ disable_warnings = [
 core = "sysmon"
 
 [tool.coverage.report]
+precision = 1
 exclude_also = [
   '\.\.\.',
   "if TYPE_CHECKING:",
   "raise AssertionError",
   "raise NotImplementedError",
 ]
+skip_empty = true
+show_missing = true
