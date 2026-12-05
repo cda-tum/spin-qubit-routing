@@ -71,7 +71,7 @@ python -m pip install mqt.sqr
 Verify the installation:
 
 ```console
-python -c "import mqt.sqr; print(mqt.sqr.__version__)"
+python -c "from importlib.metadata import version; print(version('mqt.sqr'))"
 ```
 
 This prints the installed package version.
